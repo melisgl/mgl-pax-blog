@@ -1147,7 +1147,7 @@
   The function `TRAIN` takes training examples from
   `SAMPLER` (observing the batch size of the trainer, if applicable)
   and calls `TRAIN-BATCH` with the list of examples, the trainer and
-  the learner. This may be as simple as:
+  the learner. This may be as simple as
 
   ```
   (defmethod train (sampler (trainer bp-trainer) (bpn bpn))
@@ -1460,7 +1460,7 @@
 
   ![](blog-files/spiral-bpn.png)
 
-  Training it is as easy as:
+  Training it is as easy as
 
   ```
   (defclass spiral-bp-trainer (bp-trainer) ())
