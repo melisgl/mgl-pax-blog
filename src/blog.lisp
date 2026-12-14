@@ -125,7 +125,14 @@
 
 (defclass post (section)
   ((tags :initform () :initarg :tags)
-   (date :initform nil :initarg :date :reader post-date)))
+   (date :initform nil :initarg :date :reader post-date)
+   (link-title-to :initform nil :initarg :link-title-to :reader link-title-to)))
+
+(defmethod document-object* ((post post) stream)
+  (let ((pax::*section* post))
+    (with-heading (stream :dref post :link-title-to (link-title-to post))
+      (dolist (entry (section-entries post))
+        (pax::document-object entry stream)))))
 
 (defmacro defpost (name (&key title tags date) &body entries)
   ;; Let's check the syntax as early as possible.
